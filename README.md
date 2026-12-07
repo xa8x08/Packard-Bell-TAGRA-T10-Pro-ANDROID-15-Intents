@@ -1,5 +1,5 @@
 ANDROID-15-Intents
-# 🛠️ Packard Bell TARGA-F10PRO — Ultimate Android 15 Engineering Console
+# Ultimate Android 15 Engineering Console
 
 [![Android](https://img.shields.io/badge/Android-15%20(SDK%2035)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/)
 [![SoC](https://img.shields.io/badge/SoC-Unisoc%20T7200%20%2F%20T606-0071C5?style=for-the-badge)](https://devcheck.app/devices/packard_bell/targa-f10pro)
