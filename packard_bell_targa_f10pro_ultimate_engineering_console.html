@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b13">
+<meta name="description" content="Packard Bell TARGA-F10PRO Ultimate Android 15 engineering, diagnostics, intents, dialer codes, ADB, Fastboot, GAPPS, and recovery console.">
+<title>Packard Bell TARGA-F10PRO — Ultimate Android Engineering Console</title>
+<style>
+:root{color-scheme:dark;--bg:#070b13;--panel:#101827;--panel2:#0c1421;--line:#25354f;--text:#eef5ff;--muted:#9aaac2;--accent:#78b8ff;--good:#91dfaa;--warn:#f1cf78;--danger:#ff9d9d;--purple:#c5a8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 20% 0,#172842 0,#070b13 44%,#05080d 100%);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{max-width:1240px;margin:auto;padding:34px 18px 18px}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.badge{background:#122238;border:1px solid #355480;color:#b8d8ff;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:600}
+h1{font-size:clamp(1.7rem,4vw,2.85rem);line-height:1.06;margin:0 0 8px}
+.sub{color:var(--muted);margin:0}
+main{max-width:1240px;margin:auto;padding:0 18px 80px}
+.notice,.danger,.info,.success{border-radius:14px;padding:14px 17px;margin:12px 0}
+.notice{border:1px solid #69572d;background:#292417;color:#f7e8ba}
+.danger{border:1px solid #703838;background:#2a151a;color:#ffd1d1}
+.info{border:1px solid #315782;background:#102039;color:#d2e5ff}
+.success{border:1px solid #2d6541;background:#10251a;color:#c9f0d3}
+.toolbar{position:sticky;top:0;z-index:30;padding:12px 0;background:linear-gradient(#070b13 80%,transparent);backdrop-filter:blur(10px)}
+.search-wrap{display:flex;gap:8px;align-items:center}
+.search{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:#0b1320;color:var(--text);outline:none;font-size:.95rem}
+.search:focus{border-color:var(--accent)}
+.count-pill{white-space:nowrap;background:#122036;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.8rem;color:var(--muted)}
+.nav{display:flex;gap:7px;overflow:auto;padding:9px 0 4px}
+.nav a{white-space:nowrap;color:#dceaff;text-decoration:none;border:1px solid var(--line);background:#0d1726;border-radius:999px;padding:6px 11px;font-size:.78rem;transition:border-color .15s,background .15s}
+.nav a:hover{border-color:var(--accent);background:#15253d}
+.section{margin:30px 0}.section h2{font-size:1.25rem;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.section h3{font-size:1.02rem;margin:18px 0 9px;color:#cfe2ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:10px}
+.item{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s}
+.item:hover{border-color:#3d5882}
+.meta{flex:1;min-width:0}
+.name{font-weight:750;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.desc{color:var(--muted);font-size:.86rem;margin:4px 0 8px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#c9e0ff;font-size:.78rem;overflow-wrap:anywhere;background:#080e18;padding:3px 6px;border-radius:6px;border:1px solid #1c2a40;display:inline-block;margin-top:2px}
+.action{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:86px}
+button,a.btn{border:1px solid #4c78ae;background:#1d3b63;color:#fff;border-radius:9px;padding:8px 11px;font:600 .82rem system-ui;text-decoration:none;cursor:pointer;text-align:center;transition:background .15s,transform .05s}
+button:hover,a.btn:hover{background:#264c7e}
+button.secondary,a.secondary{background:#192538;border-color:#3b4d69}
+button.secondary:hover,a.secondary:hover{background:#22324b}
+button.warn{background:#4b341e;border-color:#806331}
+button.warn:hover{background:#614427}
+button.dangerBtn{background:#4a2026;border-color:#7c3e46}
+button.dangerBtn:hover{background:#632b33}
+button:active,a.btn:active{transform:translateY(1px)}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:11px 0}
+summary{cursor:pointer;font-weight:750;color:#e3eeff}
+table{width:100%;border-collapse:collapse;margin:10px 0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#d4e5fb;background:#17253a;width:18%}
+td{color:#dce7f6;width:32%}
+@media(max-width:760px){th,td{display:block;width:100%}}
+.small{font-size:.82rem;color:var(--muted)}
+.tag{display:inline-block;border:1px solid #385276;border-radius:999px;padding:1px 7px;font-size:.68rem;color:#c9dcf5;font-weight:600}
+.safe{border-color:#2d6541;color:#bfeaca;background:#0e2116}
+.advanced{border-color:#6b5a35;color:#f0d99a;background:#241e12}
+.dangerTag{border-color:#713d43;color:#ffbcbc;background:#261215}
+.gappsTag{border-color:#4b3d7a;color:#d6c4ff;background:#19142b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+#status{position:fixed;left:14px;right:14px;bottom:14px;z-index:50;display:none;background:#13243b;border:1px solid #416b98;border-radius:10px;padding:11px 14px;color:#dcecff;box-shadow:0 12px 34px #000b;font-weight:500}
+footer{color:var(--muted);font-size:.8rem;padding-top:25px;border-top:1px solid var(--line);margin-top:40px}
+.hidden{display:none!important}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:8px}
+.toc a{display:block;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#0d1726;color:#dceaff;text-decoration:none;font-weight:600;font-size:.88rem}
+.toc a:hover{border-color:var(--accent);background:#132136}
+.sub-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.sub-filter button{padding:5px 10px;font-size:.76rem;border-radius:999px}
+.sub-filter button.active{background:#2d5a94;border-color:#78b8ff}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge-row">
+    <span class="badge">ANDROID 15 (SDK 35)</span>
+    <span class="badge">UNISOC T7200 / T606</span>
+    <span class="badge">ARMv8.2-A • 12 nm</span>
+    <span class="badge">OFFLINE SINGLE-FILE CONSOLE</span>
+  </div>
+  <h1>Packard Bell TARGA-F10PRO</h1>
+  <p class="sub">Ultimate Android 15 Engineering, Diagnostics, Click-to-Launch Intents, AOSP/GAPPS, USSD &amp; ADB/Fastboot Console</p>
+</header>
+
+<main>
+<div class="notice"><strong>Engineering Mission:</strong> Complete, offline-capable single-page service console for the <strong>Packard Bell TARGA-F10PRO</strong>. Every Android Settings activity, AOSP system application, Google Mobile Services (GAPPS) launcher, USSD/Unisoc engineering dialer code, and custom package inspector is wired for immediate <strong>one-click URI execution</strong> directly from your device browser, paired with copy-ready ADB &amp; Fastboot field diagnostics.</div>
+
+<div class="danger"><strong>Browser &amp; Security Boundary:</strong> Tapping <b>Launch</b> dispatches standard Android <code>intent:#Intent;...;end</code> or <code>tel:</code> URIs to the Android PackageManager/Telecom framework. Availability of specific hidden activities depends on OEM firmware exposure and Android 15 (API 35) intent-filter enforcement. A browser cannot grant root, unlock bootloaders, or bypass hardware-backed Factory Reset Protection (FRP).</div>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <input id="search" class="search" type="search" placeholder="Instant filter across 150+ intents, settings, GAPPS, AOSP apps, USSD codes, ADB commands, specs…">
+    <div id="matchCount" class="count-pill">Loading…</div>
+  </div>
+  <div class="nav">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#device">0. Hardware Specs</a>
+    <a href="#about-dev">1. About Phone &amp; Dev</a>
+    <a href="#settings">2. All AOSP Settings</a>
+    <a href="#aosp-apps">3. Stock AOSP Apps</a>
+    <a href="#gapps">4. Google Apps (GAPPS)</a>
+    <a href="#dial">5. USSD &amp; Unisoc Codes</a>
+    <a href="#adb">6. ADB Console</a>
+    <a href="#fastboot">7. Fastboot</a>
+    <a href="#recovery">8. Factory Reset &amp; Recovery</a>
+    <a href="#frp">9. FRP &amp; Account</a>
+    <a href="#packages">10. Package Launcher</a>
+    <a href="#troubleshooting">11. Playbooks</a>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<section class="section" id="dashboard">
+  <h2>⚡ Engineering Quick-Jump Dashboard</h2>
+  <div class="toc">
+    <a href="#device">📊 0. Full Hardware &amp; SoC Specs</a>
+    <a href="#about-dev">🪪 1. About Device, Build &amp; Dev Mode</a>
+    <a href="#settings">⚙️ 2. Complete Android Settings Intents</a>
+    <a href="#aosp-apps">📦 3. Stock AOSP System Apps</a>
+    <a href="#gapps">🌐 4. Google Apps (GAPPS) Launchers</a>
+    <a href="#dial">☎️ 5. USSD &amp; Unisoc Secret Codes</a>
+    <a href="#adb">🖥️ 6. ADB Diagnostic Field Console</a>
+    <a href="#fastboot">🔧 7. Fastboot Bootloader Reference</a>
+    <a href="#recovery">♻️ 8. Factory Reset &amp; Recovery Guide</a>
+    <a href="#frp">🔐 9. FRP &amp; Google Account Recovery</a>
+    <a href="#packages">🧩 10. Custom Package &amp; URI Launcher</a>
+    <a href="#troubleshooting">🩺 11. Hardware Fault Playbooks</a>
+  </div>
+</section>
+
+<!-- 0. DEVICE INTELLIGENCE -->
+<section class="section" id="device">
+  <h2>0. 📊 Device Intelligence &amp; Technical Specifications (DevCheck Profile)</h2>
+  <table>
+    <tr><th>Manufacturer / Brand</th><td>Packard_Bell</td><th>Model / Codename</th><td>TARGA-F10PRO (<code>targa-f10pro</code>)</td></tr>
+    <tr><th>Operating System</th><td>Android 15 (API Level 35 / VanillaIceCream)</td><th>Architecture</th><td>ARMv8.2-A (64-bit)</td></tr>
+    <tr><th>System on Chip (SoC)</th><td>Unisoc T7200 / T606 (Tiger T606 platform)</td><th>Fab Process</th><td>12 nm TSMC</td></tr>
+    <tr><th>CPU Topology</th><td>Octa-Core: 6× Cortex-A55 @ 614–1612 MHz + 2× Cortex-A75 @ 768–1612 MHz</td><th>GPU</th><td>ARM Mali-G57 MP1 @ 650 MHz (Valhall, 1 CU)</td></tr>
+    <tr><th>Display Panel</th><td>10.10″ IPS LCD, 800 × 1280 px (WXGA), 149 dpi, 60 Hz</td><th>Battery Capacity</th><td>7000 mAh Li-Po (observed profile)</td></tr>
+    <tr><th>System Memory (RAM)</th><td>6 GB LPDDR4X (observed configuration)</td><th>Internal Storage</th><td>128 GB + microSDXC expandable slot</td></tr>
+    <tr><th>Rear Camera</th><td>13.1 MP effective (4208 × 3120), AF, LED Flash</td><th>Front Camera</th><td>5.0 MP effective (2592 × 1944)</td></tr>
+    <tr><th>Connectivity &amp; Sensors</th><td>Dual SIM / eSIM profile, Wi-Fi 5 (802.11ac), Bluetooth 5.0, GPS/GLONASS/Galileo, USB-C OTG</td><th>Biometrics &amp; Extras</th><td>Fingerprint, Face Unlock, NFC, IR Blaster (verify per regional SKU)</td></tr>
+  </table>
+  <p class="small">Reference source: DevCheck hardware database for <code>packard_bell/targa-f10pro</code>. Regional SKUs may vary in cellular modem, NFC, or biometric sensor population.</p>
+</section>
+
+<!-- 1. ABOUT PHONE, BUILD NUMBER & DEVELOPER ACTIVATION -->
+<section class="section" id="about-dev">
+  <h2>1. 🪪 About Device, Build Number, Android Version &amp; Developer Activation</h2>
+  <div class="info"><strong>Quick Engineer Workflow:</strong> To unlock <b>Developer Options</b> and <b>USB Debugging</b> on the TARGA-F10PRO, tap <b>Launch</b> on <em>About Tablet / Device Info</em> below, scroll to <b>Build number</b>, and tap it 7 times until <em>"You are now a developer!"</em> appears. Then return here and launch <em>Developer Options</em> directly.</div>
+  <div id="aboutDevGrid" class="grid"></div>
+</section>
+
+<!-- 2. COMPLETE ANDROID SETTINGS INTENTS -->
+<section class="section" id="settings">
+  <h2>2. ⚙️ Complete Android Settings Intent Catalogue (One-Click Launch)</h2>
+  <div class="sub-filter" id="settingsFilter">
+    <button class="active" onclick="filterCategory('all', this)">All Settings</button>
+    <button onclick="filterCategory('network', this)">Network &amp; Connectivity</button>
+    <button onclick="filterCategory('system', this)">System &amp; Hardware</button>
+    <button onclick="filterCategory('apps', this)">Apps &amp; Permissions</button>
+    <button onclick="filterCategory('security', this)">Security &amp; Privacy</button>
+    <button onclick="filterCategory('display', this)">Display, Sound &amp; UI</button>
+  </div>
+  <div id="settingsGrid" class="grid"></div>
+</section>
+
+<!-- 3. STOCK AOSP APPS -->
+<section class="section" id="aosp-apps">
+  <h2>3. 📦 Built-in / Stock AOSP System Applications (Click-to-Launch)</h2>
+  <p class="small">Launches standard AOSP system apps (Dialer, Messages, Files, Camera, Contacts, Clock, Calculator, Calendar, Gallery, Browser, Sound Recorder) via explicit package or standard Android intent actions.</p>
+  <div id="appsGrid" class="grid"></div>
+</section>
+
+<!-- 4. GAPPS LAUNCHERS -->
+<section class="section" id="gapps">
+  <h2>4. 🌐 Google Mobile Services (GAPPS) Click-to-Launch Intents</h2>
+  <p class="small">Direct package &amp; activity URI triggers for pre-installed Google applications (Play Store, Play Services, Chrome, Gmail, Maps, YouTube, Drive, Photos, Assistant, Google App, Find My Device, Files by Google).</p>
+  <div id="gappsGrid" class="grid"></div>
+</section>
+
+<!-- 5. USSD & SECRET CODES -->
+<section class="section" id="dial">
+  <h2>5. ☎️ USSD, MMI &amp; Unisoc/Spreadtrum Engineering Dialer Codes</h2>
+  <div class="info"><strong>One-Click Dialer Execution:</strong> Tapping <b>Dial Now</b> passes the exact <code>tel:</code> URI (with URL-encoded <code>#</code> as <code>%23</code>) straight to the Android Telecom dialer. For <code>*#*#...#*#*</code> secret codes, Android's <code>SECRET_CODE</code> broadcast receiver triggers automatically upon entering the final <code>*</code> in the stock dialer.</div>
+  <div id="dialGrid" class="grid"></div>
+</section>
+
+<!-- 6. ADB DIAGNOSTIC CONSOLE -->
+<section class="section" id="adb">
+  <h2>6. 🖥️ ADB Field Diagnostic &amp; Inspection Console (Copy-Ready)</h2>
+  <div class="info"><strong>Host PC Execution:</strong> Connect the TARGA-F10PRO via USB with <b>USB Debugging</b> enabled. Tap <b>Copy</b> on any command below to copy it to your clipboard.</div>
+  <div id="adbGrid" class="grid"></div>
+</section>
+
+<!-- 7. FASTBOOT REFERENCE -->
+<section class="section" id="fastboot">
+  <h2>7. 🔧 Fastboot &amp; Bootloader Diagnostics</h2>
+  <div class="info"><strong>Bootloader Tooling:</strong> Unisoc T7200/T606 devices use standard Android Fastboot or Unisoc ResearchDownload/UpgradeDownload (SPD Flash Tool) in EDL/Download mode. Always verify partition layout before flashing.</div>
+  <div class="grid">
+    <article class="item"><div class="meta"><div class="name">Detect Fastboot Device <span class="tag safe">READ-ONLY</span></div><div class="desc">Verify host PC connection to the tablet in bootloader mode.</div><code>fastboot devices</code></div><div class="action"><button onclick="copyText('fastboot devices')">Copy</button></div></article>
+    <article class="item"><div class="meta"><div class="name">Dump All Bootloader Variables <span class="tag safe">READ-ONLY</span></div><div class="desc">Reads partition sizes, slot state, secure boot status, and bootloader version.</div><code>fastboot getvar all</code></div><div class="action"><button onclick="copyText('fastboot getvar all')">Copy</button></div></article>
+    <article class="item"><div class="meta"><div class="name">Check Unlock State <span class="tag safe">READ-ONLY</span></div><div class="desc">Queries OEM bootloader lock state and unlock ability.</div><code>fastboot flashing get_unlock_ability</code></div><div class="action"><button onclick="copyText('fastboot flashing get_unlock_ability')">Copy</button></div></article>
+    <article class="item"><div class="meta"><div class="name">Reboot to System <span class="tag safe">SAFE</span></div><div class="desc">Exits fastboot mode and boots normally into Android 15.</div><code>fastboot reboot</code></div><div class="action"><button onclick="copyText('fastboot reboot')">Copy</button></div></article>
+    <article class="item"><div class="meta"><div class="name">Reboot to Recovery <span class="tag advanced">RECOVERY</span></div><div class="desc">Reboots directly from bootloader into stock Android Recovery.</div><code>fastboot reboot recovery</code></div><div class="action"><button onclick="copyText('fastboot reboot recovery')">Copy</button></div></article>
+    <article class="item"><div class="meta"><div class="name">Reboot to Fastbootd (Userspace) <span class="tag advanced">ANDROID 10+</span></div><div class="desc">Enters userspace fastbootd for dynamic super partition inspection.</div><code>fastboot reboot fastboot</code></div><div class="action"><button onclick="copyText('fastboot reboot fastboot')">Copy</button></div></article>
+  </div>
+</section>
+
+<!-- 8. RECOVERY & FACTORY RESET -->
+<section class="section" id="recovery">
+  <h2>8. ♻️ Recovery Mode &amp; Factory Reset Procedures</h2>
+  <div class="danger"><strong>Data Destruction Warning:</strong> Performing a Factory Data Reset permanently erases all user partitions (<code>/data</code>). Note that Factory Reset Protection (FRP) persists across recovery wipes if a Google account was signed in prior to reset.</div>
+  <div class="grid">
+    <article class="item"><div class="meta"><div class="name">Open System Reset Options <span class="tag advanced">SETTINGS</span></div><div class="desc">Launches Settings directly so you can navigate to <b>System → Reset options → Erase all data (factory reset)</b>.</div><code>android.settings.SETTINGS</code></div><div class="action"><button onclick="launchIntent('android.settings.SETTINGS')">Launch</button></div></article>
+    <article class="item"><div class="meta"><div class="name">Backup &amp; Reset Menu <span class="tag advanced">LEGACY/OEM</span></div><div class="desc">Direct intent to Backup &amp; Reset settings where exposed by firmware.</div><code>android.settings.BACKUP_SETTINGS</code></div><div class="action"><button onclick="launchIntent('android.settings.BACKUP_SETTINGS')">Launch</button></div></article>
+    <article class="item"><div class="meta"><div class="name">ADB Reboot to Recovery <span class="tag advanced">ADB</span></div><div class="desc">Cleanly reboots the tablet into stock Android Recovery without hardware button combos.</div><code>adb reboot recovery</code></div><div class="action"><button onclick="copyText('adb reboot recovery')">Copy</button></div></article>
+  </div>
+  <details open><summary>Hardware Key Recovery Entry &amp; Stock Wipe Procedure</summary>
+    <ol>
+      <li><strong>Power off completely:</strong> Hold Power and tap <em>Power off</em>, or hold Power for 12+ seconds for forced PMIC shutdown.</li>
+      <li><strong>Enter Boot/Recovery Menu (Unisoc standard):</strong> Hold <b>Volume Up + Power</b> (or <b>Power</b> for 2 seconds then hold <b>Volume Down</b>) until the Packard Bell splash screen appears, then release Power while keeping Volume held.</li>
+      <li><strong>No Command screen:</strong> If an Android robot with <em>"No command"</em> appears, hold <b>Power</b> and tap <b>Volume Up</b> once to reveal the recovery menu.</li>
+      <li><strong>Execute Wipe:</strong> Use Volume keys to highlight <b>Wipe data/factory reset</b>, press Power to confirm, select <b>Factory data reset</b>, then select <b>Reboot system now</b>.</li>
+    </ol>
+  </details>
+</section>
+
+<!-- 9. FRP & GOOGLE ACCOUNT -->
+<section class="section" id="frp">
+  <h2>9. 🔐 Google Account &amp; Factory Reset Protection (FRP) Diagnostics</h2>
+  <div class="success"><strong>Authorized Ownership Workflow:</strong> Use the direct Google Account &amp; Settings launchers below to verify synced accounts, remove accounts prior to service/resale, or recover account credentials legitimately.</div>
+  <div class="grid">
+    <article class="item"><div class="meta"><div class="name">Manage Accounts &amp; Sync <span class="tag safe">SETTINGS</span></div><div class="desc">Inspect or remove active Google accounts before performing a factory reset to avoid FRP lock.</div><code>android.settings.SYNC_SETTINGS</code></div><div class="action"><button onclick="launchIntent('android.settings.SYNC_SETTINGS')">Launch</button></div></article>
+    <article class="item"><div class="meta"><div class="name">Add Google Account <span class="tag safe">SETTINGS</span></div><div class="desc">Launches the native Android Add Account wizard.</div><code>android.settings.ADD_ACCOUNT_SETTINGS</code></div><div class="action"><button onclick="launchIntent('android.settings.ADD_ACCOUNT_SETTINGS')">Launch</button></div></article>
+    <article class="item"><div class="meta"><div class="name">Google Account Recovery Portal <span class="tag gappsTag">WEB</span></div><div class="desc">Official Google credential &amp; device ownership recovery portal.</div><code>https://accounts.google.com/signin/recovery</code></div><div class="action"><a class="btn" href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">Open</a></div></article>
+    <article class="item"><div class="meta"><div class="name">Google Find My Device Portal <span class="tag gappsTag">WEB</span></div><div class="desc">Verify bound devices, remote lock/erase status, or unlink an owned tablet.</div><code>https://www.google.com/android/find/</code></div><div class="action"><a class="btn" href="https://www.google.com/android/find/" target="_blank" rel="noopener">Open</a></div></article>
+  </div>
+  <details><summary>FRP Engineering Checklist (Pre-Service &amp; Post-Reset)</summary>
+    <ol>
+      <li><strong>Pre-Reset De-provisioning:</strong> Always open <em>Accounts &amp; Sync</em> above and remove all Google accounts before wiping a serviced device.</li>
+      <li><strong>24–72 Hour Password Reset Cooldown:</strong> If the Google account password was recently changed, Android FRP enforces a security cooldown before allowing post-wipe sign-in.</li>
+      <li><strong>Enterprise / MDM Enrollment:</strong> Check <em>Settings → Security → Device admin apps</em> to confirm no Zero-Touch or MDM lock is bound to the serial/IMEI.</li>
+    </ol>
+  </details>
+</section>
+
+<!-- 10. CUSTOM PACKAGE & INTENT LAUNCHER -->
+<section class="section" id="packages">
+  <h2>10. 🧩 Custom Package, Activity &amp; Intent URI Launcher</h2>
+  <div class="info">Launch any installed package directly, open its <b>App Info</b> page, or fire a custom Android <code>intent:#Intent;...;end</code> action on the fly.</div>
+  <div class="two">
+    <div class="item" style="flex-direction:column">
+      <div class="name">Launch by Package Name</div>
+      <div class="desc">Opens the app's main launcher activity or its System App Info screen.</div>
+      <input id="pkg" class="search" placeholder="e.g. com.android.settings or com.google.android.gms" value="com.android.settings">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button onclick="launchPackageMain()">Launch App</button>
+        <button class="secondary" onclick="openPackageSettings()">Open App Info</button>
+        <button class="secondary" onclick="copyText(document.getElementById('pkg').value)">Copy Pkg</button>
+      </div>
+    </div>
+    <div class="item" style="flex-direction:column">
+      <div class="name">Custom Action / URI Trigger</div>
+      <div class="desc">Fire any raw Android Intent Action string directly from the browser.</div>
+      <input id="customAction" class="search" placeholder="e.g. android.settings.DEVICE_INFO_SETTINGS" value="android.settings.DEVICE_INFO_SETTINGS">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button onclick="launchCustomAction()">Execute Intent</button>
+        <button class="secondary" onclick="copyText(intentUri(document.getElementById('customAction').value.trim()))">Copy Full URI</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. TROUBLESHOOTING PLAYBOOKS -->
+<section class="section" id="troubleshooting">
+  <h2>11. 🩺 Hardware &amp; Firmware Fault-Finding Playbooks</h2>
+  <details><summary>1. ADB Device Not Detected / Unauthorized</summary><ol><li>Launch <b>About Device</b> → tap <b>Build number</b> 7 times.</li><li>Launch <b>Developer Options</b> → enable <b>USB debugging</b> and tap <b>Revoke USB debugging authorizations</b> if RSA prompt fails to appear.</li><li>Switch USB configuration to <b>File Transfer (MTP)</b> or <b>PTP</b>; verify data-capable USB-C cable.</li><li>On Windows, verify Unisoc / Google Android ADB Interface driver in Device Manager.</li></ol></details>
+  <details><summary>2. Abnormal Battery Drain / Thermal Throttling (7000 mAh / T606)</summary><ol><li>Launch <b>Battery Usage</b> and <b>Battery Optimization</b> settings to inspect wakelocks.</li><li>Run <code>adb shell dumpsys battery</code> and <code>adb shell dumpsys thermalservice</code>.</li><li>Inspect background sync loops in <b>Accounts &amp; Sync</b> and cellular signal strength (weak LTE/3G radio hunting drains T606 modems rapidly).</li></ol></details>
+  <details><summary>3. Low Memory / UI Lag (6 GB RAM)</summary><ol><li>Launch <b>Memory</b> settings or run <code>adb shell dumpsys meminfo</code>.</li><li>Check <b>Running Services</b> inside Developer Options to identify resident background services.</li><li>Ensure at least 10% free space in <b>Internal Storage</b> so F2FS/ext4 background GC and zRAM swap operate cleanly.</li></ol></details>
+  <details><summary>4. Wi-Fi / Bluetooth / Cellular Dropouts</summary><ol><li>Launch <b>Wi-Fi Settings</b> or <b>APN Settings</b> to verify carrier provisioning.</li><li>Use <b>Reset Options</b> → <em>Reset Wi-Fi, mobile &amp; Bluetooth</em> before attempting a full factory wipe.</li><li>Dial <code>*#*#4636#*#*</code> (Phone Information) to inspect radio power state, preferred network type, and ping tests.</li></ol></details>
+</section>
+
+<footer>
+  <strong>Packard Bell TARGA-F10PRO Ultimate Engineering Console</strong> • Single-file offline diagnostic utility. All intent launchers use standard Android URI hand-offs (<code>intent:#Intent;...;end</code> and <code>tel:</code>). Firmware exposure varies by Android 15 build and regional SKU.
+</footer>
+</main>
+
+<div id="status" role="status" aria-live="polite"></div>
+
+<script>
+// 1. ABOUT PHONE, DEVICE INFO & DEVELOPER ACTIVATION INTENTS
+const aboutDevItems = [
+  ["About Phone / About Tablet", "android.settings.DEVICE_INFO_SETTINGS", "Opens the primary AOSP About Device screen showing Model (TARGA-F10PRO), Android 15 version, Build number, Kernel, Baseband, and Legal info.", "safe"],
+  ["Developer Options", "android.settings.APPLICATION_DEVELOPMENT_SETTINGS", "Direct jump to Developer Options (USB debugging, OEM unlocking, Stay awake, Animation scales, Running services).", "advanced"],
+  ["Android Version / Firmware Info", "android.settings.DEVICE_INFO_SETTINGS", "Inspect Android 15 security patch level, Google Play system update, and baseband version inside About Device.", "safe"],
+  ["Hardware & Regulatory Info", "android.settings.SHOW_REGULATORY_INFO", "Displays OEM regulatory labels, model compliance IDs, and hardware certification marks.", "safe"],
+  ["System Update / OTA", "android.settings.SYSTEM_UPDATE_SETTINGS", "Launches the system OTA firmware update checker.", "safe"],
+  ["Google Play System Update", "com.google.android.gms", "Opens Google Play Services / Mainline module update check via GMS.", "gappsTag", "com.google.android.gms"],
+  ["System Dashboard / Reset", "android.settings.SETTINGS", "Opens top-level Settings to access System → Languages, Gestures, Date & Time, Backup, and Reset options.", "safe"],
+  ["SIM Status & IMEI Info", "android.settings.DEVICE_INFO_SETTINGS", "Navigate to SIM status inside About Device to view IMEI, IP address, Wi-Fi MAC, and Bluetooth address.", "safe"]
+];
+
+// 2. COMPLETE ANDROID SETTINGS INTENTS (CATEGORIZED)
+const settings = [
+  // Network & Connectivity
+  ["General Settings (Root)", "android.settings.SETTINGS", "Main Android Settings home screen", "network", "safe"],
+  ["Network & Internet", "android.settings.WIRELESS_SETTINGS", "Wi-Fi, mobile network, airplane mode, hotspot & VPN", "network", "safe"],
+  ["Wi-Fi Settings", "android.settings.WIFI_SETTINGS", "Manage saved Wi-Fi networks, Wi-Fi Direct, and MAC settings", "network", "safe"],
+  ["Wi-Fi IP & Advanced Settings", "android.settings.WIFI_IP_SETTINGS", "Static IP, gateway, DNS, and proxy configuration", "network", "advanced"],
+  ["Bluetooth Settings", "android.settings.BLUETOOTH_SETTINGS", "Pair new Bluetooth devices and inspect connected profiles", "network", "safe"],
+  ["Airplane Mode", "android.settings.AIRPLANE_MODE_SETTINGS", "Toggle Airplane mode and radio transceivers", "network", "safe"],
+  ["Mobile Network & SIMs", "android.settings.NETWORK_OPERATOR_SETTINGS", "Select mobile carrier operator and network mode", "network", "safe"],
+  ["APN (Access Point Names)", "android.settings.APN_SETTINGS", "View, edit, or reset cellular carrier APN configurations", "network", "advanced"],
+  ["Data Roaming", "android.settings.DATA_ROAMING_SETTINGS", "Configure mobile data roaming and 2G/3G/4G preferences", "network", "safe"],
+  ["Data Usage", "android.settings.DATA_USAGE_SETTINGS", "Inspect mobile and Wi-Fi data consumption and limits", "network", "safe"],
+  ["Hotspot & Tethering", "android.settings.TETHER_SETTINGS", "Configure Wi-Fi hotspot, USB tethering, and Bluetooth tethering", "network", "safe"],
+  ["VPN Settings", "android.settings.VPN_SETTINGS", "Configure and manage Virtual Private Network profiles", "network", "safe"],
+  ["NFC & Contactless", "android.settings.NFC_SETTINGS", "Enable/disable NFC radio and Android Beam / tap-to-pay", "network", "safe"],
+  ["NFC Payment Defaults", "android.settings.NFC_PAYMENT_SETTINGS", "Select default contactless payment application", "network", "safe"],
+  ["Cast / Wireless Display", "android.settings.CAST_SETTINGS", "Miracast / Google Cast wireless screen projection", "network", "safe"],
+
+  // System & Hardware
+  ["About Device / Build Number", "android.settings.DEVICE_INFO_SETTINGS", "Device specifications, Android 15 version, Build number, Kernel & IMEI", "system", "safe"],
+  ["Developer Options", "android.settings.APPLICATION_DEVELOPMENT_SETTINGS", "USB debugging, OEM unlock, logger buffer sizes, GPU rendering", "system", "advanced"],
+  ["Internal Storage", "android.settings.INTERNAL_STORAGE_SETTINGS", "Storage breakdown by Apps, System, Media, and Trash", "system", "safe"],
+  ["Memory / RAM Usage", "android.settings.MEMORY_SETTINGS", "Average memory use by apps and system processes", "system", "advanced"],
+  ["Battery Saver", "android.settings.BATTERY_SAVER_SETTINGS", "Configure Battery Saver schedules and Extreme Battery Saver", "system", "safe"],
+  ["Battery Usage Details", "android.settings.BATTERY_USAGE_SETTINGS", "Per-app and hardware subsystem battery drain breakdown", "system", "safe"],
+  ["USB Preferences / Configuration", "android.settings.USB_SETTINGS", "Switch USB mode (File Transfer, USB Tethering, MIDI, PTP, Charging)", "system", "advanced"],
+  ["Date & Time", "android.settings.DATE_SETTINGS", "Automatic network time, timezone, and 24-hour format", "system", "safe"],
+  ["Language & Region", "android.settings.LOCALE_SETTINGS", "System languages, regional preferences, and number formats", "system", "safe"],
+  ["Keyboard & Input Methods", "android.settings.INPUT_METHOD_SETTINGS", "On-screen keyboards (Gboard/AOSP), physical keyboard & spell checker", "system", "safe"],
+  ["Print Services", "android.settings.ACTION_PRINT_SETTINGS", "Default Print Service and network printer discovery", "system", "safe"],
+  ["Backup & Restore", "android.settings.BACKUP_SETTINGS", "Google One / Android cloud backup and reset preferences", "system", "safe"],
+  ["System Update", "android.settings.SYSTEM_UPDATE_SETTINGS", "Check for OTA Android firmware updates", "system", "safe"],
+  ["Search Settings", "android.settings.SEARCH_SETTINGS", "Global system search engine and indexing preferences", "system", "safe"],
+  ["WebView Implementation", "android.settings.WEBVIEW_SETTINGS", "Inspect or switch Android System WebView provider", "system", "advanced"],
+
+  // Apps & Permissions
+  ["Apps & Notifications", "android.settings.APPLICATION_SETTINGS", "Application management overview and recently opened apps", "apps", "safe"],
+  ["All Installed Applications", "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS", "Full list of user and system packages with force-stop/clear controls", "apps", "safe"],
+  ["Default Applications", "android.settings.MANAGE_DEFAULT_APPS_SETTINGS", "Set default Browser, Home launcher, Phone, SMS, and Assistant", "apps", "safe"],
+  ["Home Launcher Selection", "android.settings.HOME_SETTINGS", "Switch between stock launcher and custom third-party launchers", "apps", "safe"],
+  ["App Notifications", "android.settings.NOTIFICATION_SETTINGS", "Global notification history, bubbles, and per-app alert controls", "apps", "safe"],
+  ["Do Not Disturb Access", "android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS", "Manage apps permitted to override Do Not Disturb", "apps", "advanced"],
+  ["Notification Listener Access", "android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS", "Control apps allowed to read incoming notifications", "apps", "advanced"],
+  ["Usage Access Permissions", "android.settings.USAGE_ACCESS_SETTINGS", "Manage apps permitted to track app usage statistics", "apps", "advanced"],
+  ["Display Over Other Apps (Overlay)", "android.settings.action.MANAGE_OVERLAY_PERMISSION", "Manage SYSTEM_ALERT_WINDOW floating overlay permissions", "apps", "advanced"],
+  ["Install Unknown Apps", "android.settings.MANAGE_UNKNOWN_APP_SOURCES", "Grant or revoke APK sideloading permissions per app", "apps", "advanced"],
+  ["All Files Access (MANAGE_EXTERNAL_STORAGE)", "android.settings.MANAGE_ALL_FILES_ACCESS_PERMISSION", "Manage special broad storage access permissions", "apps", "advanced"],
+  ["Battery Optimization Exemptions", "android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS", "Whitelist apps from Doze and background battery restrictions", "apps", "advanced"],
+  ["Picture-in-Picture (PiP)", "android.settings.PICTURE_IN_PICTURE_SETTINGS", "Manage apps permitted to enter floating Picture-in-Picture mode", "apps", "safe"],
+  ["Alarms & Reminders Permission", "android.settings.REQUEST_SCHEDULE_EXACT_ALARM", "Manage exact alarm scheduling permissions (Android 12–15)", "apps", "advanced"],
+
+  // Security & Privacy
+  ["Security Settings", "android.settings.SECURITY_SETTINGS", "Screen lock, Google Play Protect, Find My Device, and encryption", "security", "safe"],
+  ["Privacy Dashboard & Controls", "android.settings.PRIVACY_SETTINGS", "Permission manager, camera/mic toggles, and activity controls", "security", "safe"],
+  ["Location Services", "android.settings.LOCATION_SOURCE_SETTINGS", "GPS/GNSS toggle, Wi-Fi/Bluetooth scanning, and app location access", "security", "safe"],
+  ["Biometric Enrollment", "android.settings.BIOMETRIC_ENROLLMENT_SETTINGS", "Enroll fingerprint or face unlock credentials", "security", "safe"],
+  ["Fingerprint Enrollment", "android.settings.FINGERPRINT_ENROLL", "Direct jump to fingerprint sensor enrollment wizard", "security", "safe"],
+  ["Face Unlock Settings", "android.settings.FACE_SETTINGS", "Configure face recognition unlock", "security", "safe"],
+  ["Accounts & Sync", "android.settings.SYNC_SETTINGS", "View, add, or remove Google and third-party accounts", "security", "safe"],
+  ["Add Account Wizard", "android.settings.ADD_ACCOUNT_SETTINGS", "Launch the system Add Account screen", "security", "safe"],
+  ["Credential & Autofill Providers", "android.settings.CREDENTIAL_PROVIDER_SETTINGS", "Manage Passkeys, Google Password Manager, and autofill services", "security", "safe"],
+  ["Device Admin Apps", "android.settings.SECURITY_SETTINGS", "Inspect active Device Administrator / MDM apps under Security", "security", "advanced"],
+  ["Multi-User & Guest Profiles", "android.settings.USER_SETTINGS", "Create or switch secondary tablet users and Guest mode", "security", "safe"],
+
+  // Display, Sound & Accessibility
+  ["Display Settings", "android.settings.DISPLAY_SETTINGS", "Brightness level, Adaptive brightness, Dark theme, Screen timeout & Font size", "display", "safe"],
+  ["Auto-Rotate Screen", "android.settings.AUTO_ROTATE_SETTINGS", "Configure screen rotation behavior", "display", "safe"],
+  ["Night Light / Blue Light Filter", "android.settings.NIGHT_DISPLAY_SETTINGS", "Configure Night Light amber tint schedule and intensity", "display", "safe"],
+  ["Wallpaper & Style", "android.settings.WALLPAPER_SETTINGS", "Customize home/lock screen wallpaper and Material You palette", "display", "safe"],
+  ["Screen Saver (Daydream)", "android.settings.DREAM_SETTINGS", "Configure docked/charging screen saver clock or photos", "display", "safe"],
+  ["Sound & Vibration", "android.settings.SOUND_SETTINGS", "Media, call, ring, and alarm volumes, Do Not Disturb & default tones", "display", "safe"],
+  ["Accessibility Settings", "android.settings.ACCESSIBILITY_SETTINGS", "TalkBack, Display size, Magnification, Color correction & Switch Access", "display", "safe"],
+  ["Live Caption & Captioning", "android.settings.CAPTIONING_SETTINGS", "Configure system-wide video subtitle and caption styling", "display", "safe"]
+];
+
+// 3. BUILT-IN / STOCK AOSP SYSTEM APPLICATIONS
+const apps = [
+  ["Phone / Dialer", "android.intent.action.DIAL", "Launches the stock AOSP/Google Phone dial pad ready for USSD or calls", "tel:"],
+  ["Messages (SMS/MMS)", "android.intent.action.SENDTO", "Opens the default SMS/MMS messaging application composer", "smsto:"],
+  ["Files / Document Picker", "android.intent.action.OPEN_DOCUMENT", "Launches the system AOSP DocumentsUI / Storage Access Framework file browser", null, "*/*"],
+  ["Downloads Manager", "android.intent.action.VIEW_DOWNLOADS", "Opens the system Downloads history and downloaded APK/file manager", null],
+  ["Camera (Still Photo)", "android.media.action.IMAGE_CAPTURE", "Launches the stock Camera app in photo capture mode", null],
+  ["Camera (Video Recording)", "android.media.action.VIDEO_CAPTURE", "Launches the stock Camera app in camcorder video mode", null],
+  ["Contacts", "android.intent.action.VIEW", "Opens the stock Contacts directory", "content://contacts/people/"],
+  ["Contacts Picker", "android.intent.action.PICK", "Launches the contact selection dialog", "content://com.android.contacts/contacts"],
+  ["Clock & Alarms", "android.intent.action.SHOW_ALARMS", "Opens the stock Clock application to the Alarms tab", null],
+  ["Set New Alarm", "android.intent.action.SET_ALARM", "Triggers the Clock app alarm creation interface", null],
+  ["Timers", "android.intent.action.SHOW_TIMERS", "Opens the Clock application directly to Timers", null],
+  ["Calendar", "android.intent.action.MAIN", "Launches the stock Calendar application", null, null, "android.intent.category.APP_CALENDAR"],
+  ["Calculator", "android.intent.action.MAIN", "Launches the stock Calculator application", null, null, "android.intent.category.APP_CALCULATOR"],
+  ["Gallery / Media Viewer", "android.intent.action.MAIN", "Launches the stock Gallery / Photos viewer", null, null, "android.intent.category.APP_GALLERY"],
+  ["Email Client", "android.intent.action.SENDTO", "Launches the default Email composer", "mailto:"],
+  ["Web Browser", "android.intent.action.VIEW", "Launches the default system web browser", "https://www.google.com"],
+  ["System Share Sheet", "android.intent.action.SEND", "Invokes the native Android Sharesheet chooser", null, "text/plain"],
+  ["Voice Command / Assist", "android.intent.action.VOICE_COMMAND", "Triggers the system voice command / assistant handler", null],
+  ["Web Search", "android.intent.action.WEB_SEARCH", "Launches the system search bar handler", null],
+  ["Music / Audio Player", "android.intent.action.MAIN", "Launches the default system Music player", null, null, "android.intent.category.APP_MUSIC"]
+];
+
+// 4. GOOGLE MOBILE SERVICES (GAPPS) LAUNCHERS
+const gapps = [
+  ["Google Play Store", "com.android.vending", "Launches Google Play Store (also accessible via market://details?id=...)", "market://search?q=devcheck"],
+  ["Google Play Services Info", "com.google.android.gms", "Opens Google Play Services App Info to verify version, cache & permissions", "APP_INFO"],
+  ["Google Chrome", "com.android.chrome", "Launches Google Chrome browser", null],
+  ["Gmail", "com.google.android.gm", "Launches Google Gmail client", null],
+  ["Google Maps", "com.google.android.apps.maps", "Launches Google Maps navigation & GPS check", "geo:0,0?q="],
+  ["YouTube", "com.google.android.youtube", "Launches YouTube client (also useful for testing Widevine & hardware VP9/AV1 decode)", null],
+  ["Google Drive", "com.google.android.apps.docs", "Launches Google Drive cloud storage", null],
+  ["Google Photos", "com.google.android.apps.photos", "Launches Google Photos media manager", null],
+  ["Google App / Search", "com.google.android.googlequicksearchbox", "Launches the core Google App & Discover feed", null],
+  ["Google Assistant", "com.google.android.apps.googleassistant", "Launches Google Assistant", null],
+  ["Files by Google", "com.google.android.apps.nbu.files", "Launches Google's full file manager, storage cleaner & Nearby Share", null],
+  ["Google Meet / Duo", "com.google.android.apps.tachyon", "Launches Google Meet video calling (tests front 5MP camera & mic)", null],
+  ["Google Calendar", "com.google.android.calendar", "Launches Google Calendar", null],
+  ["Google Contacts", "com.google.android.contacts", "Launches Google Contacts", null],
+  ["Google Messages", "com.google.android.apps.messaging", "Launches Google Messages (RCS/SMS)", null],
+  ["Google Phone", "com.google.android.dialer", "Launches Google Phone dialer", null],
+  ["Google Find My Device", "com.google.android.apps.adm", "Launches Google Find My Device app", null],
+  ["Google Keep Notes", "com.google.android.keep", "Launches Google Keep", null],
+  ["Google Translate", "com.google.android.apps.translate", "Launches Google Translate", null],
+  ["Android System WebView Info", "com.google.android.webview", "Opens App Info for Google Android System WebView", "APP_INFO"]
+];
+
+// 5. USSD, MMI & UNISOC SECRET DIALER CODES
+const dials = [
+  ["Display IMEI / MEID / Serial", "*#06#", "Universal GSM/3GPP MMI code displaying device IMEI(s) and serial number.", "safe"],
+  ["UNISOC / Spreadtrum Engineer Mode", "*#*#83781#*#*", "Primary Unisoc (T7200/T606/SC9863A) hardware, telephony, audio, Wi-Fi, BT, and sensor test suite.", "danger"],
+  ["UNISOC Engineer Mode (Alt 1)", "*#*#83782#*#*", "Secondary Spreadtrum/Unisoc engineering & factory diagnostic menu.", "advanced"],
+  ["UNISOC Engineer Mode (Alt 2)", "*#*#83785#*#*", "Alternate Unisoc engineering test trigger on select OEM builds.", "advanced"],
+  ["Android Testing / Phone Info", "*#*#4636#*#*", "AOSP hidden Testing menu: Phone info (radio band/LTE), Usage statistics, and Wi-Fi information.", "advanced"],
+  ["Google Play Services / FCM Diagnostics", "*#*#426#*#*", "Opens Firebase Cloud Messaging (FCM) & Google Play Services connection diagnostics.", "safe"],
+  ["Calendar Storage Diagnostics", "*#*#225#*#*", "Displays synced calendar account diagnostics and event counts.", "safe"],
+  ["Software & Hardware Version Info", "*#*#44336#*#*", "Displays build time, changelist number, and firmware version details.", "safe"],
+  ["LCD / Display & Vibration Test", "*#*#0842#*#*", "Legacy hardware test for backlight, LCD color test, and vibration motor.", "advanced"],
+  ["Touchscreen Digitizer Test", "*#*#2663#*#*", "Displays touchscreen controller firmware version and capacitive panel test.", "advanced"],
+  ["Touchscreen Coordinate Draw Test", "*#*#2664#*#*", "Interactive multi-touch grid and coordinate accuracy diagnostic.", "advanced"],
+  ["Audio / Melody Hardware Test", "*#*#0289#*#*", "Tests speaker, earpiece, and audio codec output.", "advanced"],
+  ["Proximity & Light Sensor Test", "*#*#0588#*#*", "Tests proximity and ambient light sensor raw response.", "advanced"],
+  ["GPS / GNSS Satellite Test", "*#*#1472365#*#*", "Quick GPS/GNSS cold-start and satellite lock diagnostic.", "advanced"],
+  ["Full GPS Diagnostics", "*#*#1575#*#*", "Extended GNSS/GPS NMEA and satellite signal diagnostic.", "advanced"],
+  ["Wi-Fi MAC Address Info", "*#*#232338#*#*", "Displays hardware WLAN MAC address.", "safe"],
+  ["Wi-Fi RF / Loopback Test", "*#*#232339#*#*", "WLAN transmitter/receiver diagnostic test.", "advanced"],
+  ["Bluetooth Device Address", "*#*#232337#*#*", "Displays hardware Bluetooth MAC address.", "safe"],
+  ["Bluetooth RF Test", "*#*#232331#*#*", "Bluetooth module hardware loopback test.", "advanced"],
+  ["Packet Loopback Test", "*#*#0283#*#*", "Audio/baseband packet loopback diagnostic.", "advanced"],
+  ["QC / Hardware Auto-Test Menu", "*#*#3424#*#*", "OEM hardware quality control diagnostic checklist (where supported).", "advanced"],
+  ["Call Forwarding Status Query", "*#21#", "Standard GSM USSD query checking unconditional call forwarding status.", "safe"],
+  ["Call Waiting Status Query", "*#43#", "Standard GSM USSD query checking call waiting status.", "safe"]
+];
+
+// 6. ADB FIELD DIAGNOSTIC CONSOLE
+const adb = [
+  ["Check Connected Devices", "adb devices -l", "Lists connected ADB devices with transport ID, product, and model (targa-f10pro).", "safe"],
+  ["Full Device & Build Fingerprint", "adb shell getprop | grep -E 'ro.product|ro.build|ro.board|ro.hardware'", "Extracts exact OEM model, Android 15 build ID, Unisoc board platform, and hardware tags.", "safe"],
+  ["Check Unisoc SoC & Kernel", "adb shell uname -a && adb shell cat /proc/cpuinfo | head -n 30", "Displays Linux kernel version, architecture (aarch64), and Cortex-A75/A55 core layout.", "safe"],
+  ["Battery Health, Voltage & Temp", "adb shell dumpsys battery", "Displays AC/USB charge state, level, voltage (mV), temperature, and health status.", "safe"],
+  ["Thermal Zones & Throttling", "adb shell dumpsys thermalservice", "Inspects active thermal sensors and CPU/GPU thermal throttling thresholds.", "safe"],
+  ["RAM & Process Memory Map", "adb shell dumpsys meminfo", "Full breakdown of total RAM (6 GB), free RAM, zRAM swap, and per-app PSS memory.", "safe"],
+  ["Storage Partitions & Free Space", "adb shell df -h", "Displays mounted filesystems, /data capacity (128 GB), and available blocks.", "safe"],
+  ["Display Resolution & DPI", "adb shell wm size && adb shell wm density", "Verifies physical/override display resolution (800x1280) and density (149 dpi).", "safe"],
+  ["List All Installed Packages", "adb shell pm list packages -f", "Enumerates all installed APKs (system + user) along with their filesystem paths.", "safe"],
+  ["List Disabled / Hidden Packages", "adb shell pm list packages -d", "Shows system or carrier packages currently disabled on the device.", "safe"],
+  ["Inspect Current Focused Activity", "adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'", "Identifies the exact package and Activity class name currently visible on screen.", "safe"],
+  ["Resolve Any Intent via Shell", "adb shell cmd package resolve-activity --brief android.settings.DEVICE_INFO_SETTINGS", "Tests whether the firmware resolves a specific intent action and shows its target component.", "safe"],
+  ["Launch About Device via ADB", "adb shell am start -a android.settings.DEVICE_INFO_SETTINGS", "Opens the About Tablet screen directly from ADB.", "safe"],
+  ["Launch Developer Options via ADB", "adb shell am start -a android.settings.APPLICATION_DEVELOPMENT_SETTINGS", "Opens Developer Options directly from ADB.", "safe"],
+  ["Launch Unisoc Engineer Mode via ADB", "adb shell am broadcast -a android.provider.Telephony.SECRET_CODE -d android_secret_code://83781", "Triggers the Unisoc EngineerMode receiver directly without using the dialer.", "advanced"],
+  ["Launch AOSP Testing Menu via ADB", "adb shell am start -n com.android.settings/.TestingSettings", "Directly opens the hidden *#*#4636#*#* Testing activity.", "advanced"],
+  ["Capture Live Logcat (Errors Only)", "adb logcat *:E -v time", "Streams real-time system and app error logs with timestamps.", "safe"],
+  ["Generate Full System Bugreport", "adb bugreport targa_f10pro_bugreport.zip", "Captures complete dumpsys, logcat, kernel dmesg, and ANR traces into a ZIP archive.", "safe"],
+  ["Capture Screenshot to PC", "adb exec-out screencap -p > targa_screen.png", "Captures a lossless PNG screenshot directly to your host computer.", "safe"],
+  ["Check FRP / Persistent Data Block", "adb shell getprop ro.frp.pst", "Displays the raw partition path used by Android for Factory Reset Protection.", "advanced"],
+  ["Reboot to Recovery Mode", "adb reboot recovery", "Reboots the tablet cleanly into stock Android Recovery.", "advanced"],
+  ["Reboot to Bootloader / Fastboot", "adb reboot bootloader", "Reboots the tablet into Fastboot bootloader mode.", "advanced"],
+  ["Force-Stop an Application", "adb shell am force-stop <package.name>", "Terminates a frozen or misbehaving background package.", "advanced"],
+  ["Clear App Cache & Data", "adb shell pm clear <package.name>", "DESTRUCTIVE: Resets a specific application back to fresh install state.", "danger"]
+];
+
+let currentCategory = 'all';
+
+function intentUri(action, data, pkg, type, category) {
+  let s = "intent:#Intent;";
+  if (action) s += "action=" + action + ";";
+  if (category) s += "category=" + category + ";";
+  if (data) s += "data=" + data + ";";
+  if (type) s += "type=" + type + ";";
+  if (pkg) s += "package=" + pkg + ";";
+  return s + "end";
+}
+
+function showStatus(msg) {
+  const el = document.getElementById("status");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window._statusTimer);
+  window._statusTimer = setTimeout(() => el.style.display = "none", 4500);
+}
+
+function launchIntent(action, data, pkg, type, category) {
+  const uri = intentUri(action, data, pkg, type, category);
+  showStatus("Launching: " + (pkg || action));
+  window.location.href = uri;
+}
+
+function dial(code) {
+  showStatus("Opening Dialer with: " + code);
+  window.location.href = "tel:" + encodeURIComponent(code);
+}
+
+function copyText(v) {
+  if (!v) { showStatus("Nothing to copy."); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(v).then(() => showStatus("Copied to clipboard: " + v)).catch(() => fallbackCopy(v));
+  } else {
+    fallbackCopy(v);
+  }
+}
+
+function fallbackCopy(v) {
+  const t = document.createElement("textarea");
+  t.value = v;
+  document.body.appendChild(t);
+  t.select();
+  document.execCommand("copy");
+  t.remove();
+  showStatus("Copied to clipboard: " + v);
+}
+
+function makeTag(text, cls) {
+  const sp = document.createElement("span");
+  sp.className = "tag " + cls;
+  sp.textContent = text;
+  return sp;
+}
+
+function card(name, desc, code, buttons, badgeText, badgeClass, category) {
+  const a = document.createElement("article");
+  a.className = "item";
+  if (category) a.dataset.category = category;
+  const m = document.createElement("div");
+  m.className = "meta";
+  const n = document.createElement("div");
+  n.className = "name";
+  n.textContent = name + " ";
+  if (badgeText) n.appendChild(makeTag(badgeText, badgeClass || "safe"));
+  const d = document.createElement("div");
+  d.className = "desc";
+  d.textContent = desc;
+  const c = document.createElement("code");
+  c.textContent = code;
+  m.append(n, d, c);
+  const ac = document.createElement("div");
+  ac.className = "action";
+  buttons.forEach(b => ac.appendChild(b));
+  a.append(m, ac);
+  return a;
+}
+
+function btn(label, fn, cls = "") {
+  const b = document.createElement("button");
+  b.textContent = label;
+  if (cls) b.className = cls;
+  b.onclick = fn;
+  return b;
+}
+
+function render() {
+  // 1. About & Dev
+  const adg = document.getElementById("aboutDevGrid");
+  aboutDevItems.forEach(x => {
+    const pkg = x[4] || null;
+    const label = pkg ? "App Info" : "Launch";
+    const fn = pkg ? () => launchIntent("android.settings.APPLICATION_DETAILS_SETTINGS", "package:" + pkg) : () => launchIntent(x[1]);
+    adg.appendChild(card(x[0], x[2], x[1], [btn(label, fn), btn("Copy", () => copyText(x[1]), "secondary")], x[3].toUpperCase(), x[3]));
+  });
+
+  // 2. Settings
+  const sg = document.getElementById("settingsGrid");
+  settings.forEach(x => {
+    sg.appendChild(card(x[0], x[2], x[1], [
+      btn("Launch", () => launchIntent(x[1])),
+      btn("Copy", () => copyText(x[1]), "secondary")
+    ], x[3].toUpperCase(), x[4], x[3]));
+  });
+
+  // 3. Stock AOSP Apps
+  const ag = document.getElementById("appsGrid");
+  apps.forEach(x => {
+    const [title, action, desc, data, type, cat] = x;
+    const codeDisplay = data ? `${action} (${data})` : (cat ? `${action} [${cat}]` : action);
+    ag.appendChild(card(title, desc, codeDisplay, [
+      btn("Launch App", () => launchIntent(action, data, null, type, cat)),
+      btn("Copy URI", () => copyText(intentUri(action, data, null, type, cat)), "secondary")
+    ], "AOSP", "safe"));
+  });
+
+  // 4. GAPPS
+  const gg = document.getElementById("gappsGrid");
+  gapps.forEach(x => {
+    const [title, pkg, desc, mode] = x;
+    const isInfo = mode === "APP_INFO";
+    const dataUri = (!isInfo && mode) ? mode : null;
+    const launchFn = isInfo
+      ? () => launchIntent("android.settings.APPLICATION_DETAILS_SETTINGS", "package:" + pkg)
+      : () => launchIntent("android.intent.action.MAIN", dataUri, pkg, null, "android.intent.category.LAUNCHER");
+    const copyVal = isInfo
+      ? intentUri("android.settings.APPLICATION_DETAILS_SETTINGS", "package:" + pkg)
+      : intentUri("android.intent.action.MAIN", dataUri, pkg, null, "android.intent.category.LAUNCHER");
+    gg.appendChild(card(title, desc, pkg, [
+      btn(isInfo ? "App Info" : "Launch App", launchFn),
+      btn("Copy URI", () => copyText(copyVal), "secondary")
+    ], "GAPPS", "gappsTag"));
+  });
+
+  // 5. Dialer Codes
+  const dg = document.getElementById("dialGrid");
+  dials.forEach(x => {
+    const [title, code, desc, sev] = x;
+    const btnCls = sev === "danger" ? "dangerBtn" : (sev === "advanced" ? "warn" : "");
+    dg.appendChild(card(title, desc, code, [
+      btn("Dial Now", () => dial(code), btnCls),
+      btn("Copy Code", () => copyText(code), "secondary")
+    ], sev === "danger" ? "UNISOC ENG" : (sev === "advanced" ? "MMI/TEST" : "SAFE"), sev));
+  });
+
+  // 6. ADB Console
+  const ad = document.getElementById("adbGrid");
+  adb.forEach(x => {
+    const [title, cmd, desc, sev] = x;
+    ad.appendChild(card(title, desc, cmd, [
+      btn("Copy ADB", () => copyText(cmd), sev === "danger" ? "dangerBtn" : ""),
+      btn("Info", () => showStatus(desc), "secondary")
+    ], sev.toUpperCase(), sev));
+  });
+
+  applyFilters();
+}
+
+function filterCategory(cat, btnEl) {
+  currentCategory = cat;
+  document.querySelectorAll("#settingsFilter button").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  let visible = 0;
+  let total = 0;
+  document.querySelectorAll(".item").forEach(el => {
+    if (!el.querySelector(".meta")) return;
+    total++;
+    const matchesSearch = !q || el.textContent.toLowerCase().includes(q);
+    const itemCat = el.dataset.category;
+    const matchesCat = !itemCat || currentCategory === "all" || itemCat === currentCategory;
+    const show = matchesSearch && matchesCat;
+    el.classList.toggle("hidden", !show);
+    if (show) visible++;
+  });
+  document.getElementById("matchCount").textContent = `${visible} / ${total} tools`;
+}
+
+function openPackageSettings() {
+  const p = document.getElementById("pkg").value.trim();
+  if (!/^[A-Za-z0-9._]+$/.test(p)) { showStatus("Enter a valid Android package name."); return; }
+  launchIntent("android.settings.APPLICATION_DETAILS_SETTINGS", "package:" + p);
+}
+
+function launchPackageMain() {
+  const p = document.getElementById("pkg").value.trim();
+  if (!/^[A-Za-z0-9._]+$/.test(p)) { showStatus("Enter a valid Android package name."); return; }
+  launchIntent("android.intent.action.MAIN", null, p, null, "android.intent.category.LAUNCHER");
+}
+
+function launchCustomAction() {
+  const act = document.getElementById("customAction").value.trim();
+  if (!act) { showStatus("Enter an Android Intent Action string."); return; }
+  launchIntent(act);
+}
+
+document.getElementById("search").addEventListener("input", applyFilters);
+render();
+</script>
+</body>
+</html>
